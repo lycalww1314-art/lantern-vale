@@ -84,7 +84,8 @@ export function drawHud(ctx, state) {
     text(ctx, `Quest ${quest.index + 1}/6 · ${q.title}`, 38, 76, 19);
     const wrappedTo = wrap(ctx, questProgress(quest), 38, 102, 356, 16.5, 21, '#4c4238');
     const d = Math.round(Math.hypot(q.target.x - player.x, q.target.y - player.y) / 10);
-    text(ctx, `➤ ${q.target.label} · ${d} paces`, 38, Math.max(132, wrappedTo + 26), 16, P.teal);
+    const near = d <= 9 ? ' · you are close — look around' : '';
+    text(ctx, `➤ ${q.target.label} · ${d} paces${near}`, 38, Math.max(132, wrappedTo + 26), 16, d <= 9 ? P.ember : P.teal);
   } else {
     wrap(ctx, 'The Dawn Road is charted. Roam free, find every crystal.', 38, 78, 356, 16.5, 21, '#4c4238');
   }
